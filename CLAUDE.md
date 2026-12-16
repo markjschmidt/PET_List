@@ -10,6 +10,7 @@ This repository contains Jupyter notebooks for analyzing Philips Vereos PET scan
 
 These notebooks run exclusively in Google Colab:
 - Open any notebook via the "Open in Colab" badge at the top of each notebook
+- The badge cell must carry Colab's metadata `{"id": "view-in-github", "colab_type": "text"}` (and notebook metadata `colab.include_colab_link: true`) so Colab rewrites the link to the new file name on "Save a copy in GitHub"; a hand-written badge keeps pointing at the old file
 - Data files are uploaded interactively via `files.upload()` or mounted from Google Drive
 - No local build or test commands apply
 
