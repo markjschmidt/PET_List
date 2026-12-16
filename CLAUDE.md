@@ -34,7 +34,8 @@ Two types of input data files are used:
 - `MJS_AI_PET_Ring_Circular_Visualization_revD/revD2/revG/revH_*.ipynb` — Iterative improvements to circular polar ring visualization
 - `MJS_Sonnet4_Randoms_list_data_*.ipynb` — 3D heatmaps and TOF analysis of random coincidences (latest work)
 - `MJS_Claude_Starter_Agent_PET_List_20261109.ipynb` — Starter Claude agent (Anthropic SDK Tool Runner) with tools that load and analyze listPrint .txt files; needs `ANTHROPIC_API_KEY` in Colab Secrets
-- `MJS_Claude_Agent_Randoms_IEC_20261112.ipynb` — Agent with randoms visualization tools (TOF pedestal, TOF-position images, randoms-fraction map, sinograms, axial profile, ROI counts) for `iec_randoms50k.txt`
+- `MJS_Claude_Starter_Agent_PET_List_20261214.ipynb` — Current working copy of the starter agent (UTF-16/UTF-8 loader, TOF consistency tools)
+- `MJS_Claude_Agent_Randoms_IEC_20261112.ipynb` — Agent with randoms visualization tools (TOF pedestal, TOF-position images, randoms-fraction map, sinograms, axial profile, ROI counts, TOF consistency checks) for `iec_randoms50k.txt`
 
 ## Domain Knowledge
 
@@ -80,6 +81,8 @@ Two types of input data files are used:
 - For an **offset source**: LOR pairs are non-diametric; shorter LORs are more frequent near the source
 - TOF is negative when the source is farther from xb (xb receives the photon later)
 - TOF position along the LOR: midpoint + (−tof × 2.93 mm) toward xa (c·Δt/2 per 19.53 ps bin). Verified: `3OCLK_0_1000.txt` lands at (322, 19) mm and `src_at_bottom_24934.txt` at (−8, −242) mm with crystal coords x = R·cos θ, y = −R·sin θ (y up)
+- Every LOR is a back-to-back photon pair; "crystals 288 apart" only means the LOR passes through the ring center. A deviation of d crystals from 288 apart = LOR within 382·sin(d·π/576) mm of center (10 crystals ≈ 21 mm)
+- A true coincidence obeys |Δt| ≤ L/c (L = 3D LOR length). The ±2.32 ns half-window is shorter than a diameter's 2.55 ns, so only LORs shorter than ~697 mm (more than ~157 mm off center) can violate it; the 676 FOV keeps only LORs ≥ ~338 mm long
 - Randoms (DELAY) have a flat TOF distribution across the window (std ≈ 238/√12 bins); individual randoms can't be identified among prompts, only estimated statistically from delays
 - `tofTstampScale` ≈ 19.53 ps/bin; multiply TOF bin by this to get picoseconds
 - Coincidence half-window (`c_h_w_b`) limits max TOF bin for valid coincidences (e.g., 119 bins × 19.5 ps ≈ 2,320 ps)
